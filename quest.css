@@ -1,0 +1,47 @@
+:root {
+    --bg: #14172b;      /* page background */
+    --panel: #1f2347;   /* card background */
+    --line: #39407a;    /* borders */
+    --text: #eef0ff;
+    --gold: #ffcf4a;    /* XP and buttons */
+    --mint: #5ef0b0;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+
+h1 { color: var(--gold); }
+
+input, select, button {
+    background: var(--panel);
+    color: var(--text);
+    border: 3px solid var(--line);
+    padding: 10px;
+    font-size: 16px;
+}
+
+#add {
+    background: var(--gold);
+    color: #14172b;
+    border-color: var(--gold);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+ul { list-style: none; padding: 0; }   /* removes the bullets */
+
+li {
+    background: var(--panel);
+    border: 3px solid var(--line);
+    padding: 12px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+li:hover { border-color: var(--mint); }   /* highlights when you point at it */
