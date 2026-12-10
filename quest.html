@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>My Quests</title>
+</head>
+<body>
+    <h1>My Quests</h1>
+    
+    <p>XP: <span id="xp">0</span> | Level: <span id="level">1</span></p>
+
+    <input id="box" placeholder="New quest">
+    <button id="add">Add</button>
+    
+    <ul id="list"></ul>
+
+    <script>
+        const xpText = document.getElementById("xp");
+        const levelText = document.getElementById("level");   // new
+        const box = document.getElementById("box");   // grab the text box
+        const list = document.getElementById("list"); // grab the list
+
+        let xp = 0;
+        document.getElementById("add").onclick = function () {
+
+            if (box.value.trim() === "") return;
+
+            const li = document.createElement("li");    // make a new list item
+            li.textContent = box.value;     // fill it with what you typed
+
+            let done = false;
+
+            li.onclick = function () {
+                if (done) return;
+                done = true;
+                li.style.textDecoration = "line-through";   // cross it out
+                xp = xp + 10;                               // earn 10 points
+                // replacing(document.title = "XP: " + xp; ) with:             // show it in the browser tab
+                xpText.textContent = xp;
+                levelText.textContent = Math.floor(xp / 50) + 1;   // recalculated every click
+            };
+
+
+            list.appendChild(li);                       // stick it on the page
+            box.value = "";                             // empty the box
+        };
+
+        box.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") document.getElementById("add").click();
+        });
+        
+    </script>
+</body>
+</html>
