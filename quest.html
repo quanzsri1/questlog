@@ -10,12 +10,21 @@
     <p>XP: <span id="xp">0</span> | Level: <span id="level">1</span></p>
 
     <input id="box" placeholder="New quest">
+
+    <select id="size">
+        <option value="5">Tiny (5 XP)</option>
+        <option value="15">Medium (15 XP)</option>
+        <option value="30">Boss (30 XP)</option>
+    </select>
+
     <button id="add">Add</button>
     
     <ul id="list"></ul>
 
+
     <script>
         const xpText = document.getElementById("xp");
+        const sizeSelect = document.getElementById("size");
         const levelText = document.getElementById("level");   // new
         const box = document.getElementById("box");   // grab the text box
         const list = document.getElementById("list"); // grab the list
@@ -30,11 +39,13 @@
 
             let done = false;
 
+            const points = Number(sizeSelect.value);   // read the chosen size
+
             li.onclick = function () {
                 if (done) return;
                 done = true;
                 li.style.textDecoration = "line-through";   // cross it out
-                xp = xp + 10;                               // earn 10 points
+                xp = xp + points;                               // earn 10 points
                 // replacing(document.title = "XP: " + xp; ) with:             // show it in the browser tab
                 xpText.textContent = xp;
                 levelText.textContent = Math.floor(xp / 50) + 1;   // recalculated every click
