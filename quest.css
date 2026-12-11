@@ -45,3 +45,17 @@ li {
 }
 
 li:hover { border-color: var(--mint); }   /* highlights when you point at it */
+
+#bar {
+    height: 16px;
+    background: var(--panel);
+    border: 3px solid var(--line);
+    margin: 10px 0 18px;
+}
+
+#fill {
+    height: 100%;
+    width: 0%;                      /* JavaScript will change this */
+    background: var(--mint);
+    transition: width 0.4s;         /* makes the bar slide instead of jump */
+}

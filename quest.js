@@ -4,6 +4,7 @@ const streakText = document.getElementById("streak");
 const sizeSelect = document.getElementById("size");
 const box = document.getElementById("box");
 const list = document.getElementById("list");
+const fill = document.getElementById("fill");
 
 // ---- LOAD: read everything saved, or start fresh ----
 let xp = Number(localStorage.getItem("xp")) || 0;
@@ -37,6 +38,7 @@ function save() {
 function render() {
     xpText.textContent = xp;
     levelText.textContent = Math.floor(xp / 50) + 1;
+    fill.style.width = (xp % 50) / 50 * 100 + "%";
     showStreak();
     list.innerHTML = "";
 
