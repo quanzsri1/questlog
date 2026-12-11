@@ -5,6 +5,7 @@ const sizeSelect = document.getElementById("size");
 const box = document.getElementById("box");
 const list = document.getElementById("list");
 const fill = document.getElementById("fill");
+const levelupText = document.getElementById("levelup");
 
 // ---- LOAD: read everything saved, or start fresh ----
 let xp = Number(localStorage.getItem("xp")) || 0;
@@ -34,6 +35,11 @@ function save() {
     localStorage.setItem("xp", xp);
 }
 
+function showLevelUp() {
+    levelupText.classList.remove("hidden");                          // make it visible
+    setTimeout(function () { levelupText.classList.add("hidden"); }, 2000);   // hide it after 2 seconds
+}
+
 // ---- DRAW: rebuild the whole list on screen from the quests array ----
 function render() {
     xpText.textContent = xp;
@@ -49,8 +55,12 @@ function render() {
 
         li.onclick = function () {
             if (q.done) return;
+            const levelBefore = Math.floor(xp / 50) + 1;    // remember the level first
             q.done = true;
             xp = xp + q.points;
+            const levelAfter = Math.floor(xp / 50) + 1;    // then check it again
+            console.log("before:", levelBefore, "after:", levelAfter);
+            if (levelAfter > levelBefore) showLevelUp();    // went up? show the message
             bumpStreak();
             save();
             render();

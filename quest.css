@@ -59,3 +59,14 @@ li:hover { border-color: var(--mint); }   /* highlights when you point at it */
     background: var(--mint);
     transition: width 0.4s;         /* makes the bar slide instead of jump */
 }
+
+#levelup {
+    color: var(--gold);
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    margin: 0 0 10px;
+    transition: opacity 0.4s;   /* fades in and out */
+}
+
+.hidden { opacity: 0; }
