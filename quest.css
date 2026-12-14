@@ -70,3 +70,18 @@ li:hover { border-color: var(--mint); }   /* highlights when you point at it */
 }
 
 .hidden { opacity: 0; }
+
+#timer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 3px dashed #ff5d8f;
+    padding: 12px;
+    margin-bottom: 18px;
+}
+
+#clock {
+    font-size: 24px;
+    font-weight: bold;
+    color: #ff5d8f;
+}
