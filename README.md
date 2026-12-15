@@ -10,3 +10,6 @@ a to-do list (game themed)
   #WhatIsBEingUsed
 
   html, css, js 
+
+
+built while learning for Gsoc
